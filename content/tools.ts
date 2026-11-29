@@ -104,7 +104,7 @@ export const toolCategories = [
     ],
   },
   {
-    name: 'DevOps / SRE',
+    name: 'SRE/DevOps',
     descriptor: '',
     groups: [
       {
