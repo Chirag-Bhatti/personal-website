@@ -41,18 +41,37 @@ export function ToolsSection() {
                     <h4 className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                       {group.name}
                     </h4>
-                    <ul className="mt-2 flex flex-wrap gap-2">
-                      {group.items.map((item) => {
-                        const level = confidenceLevels[item.confidence as keyof typeof confidenceLevels]
+                    <dl className="mt-3 flex flex-col gap-3">
+                      {Object.entries(confidenceLevels).map(([confidence, level]) => {
+                        const ratedItems = group.items.filter((item) => item.confidence === confidence)
+
+                        if (ratedItems.length === 0) return null
 
                         return (
-                          <li key={item.name} aria-label={`${item.name}, ${level.label} confidence`} className="flex items-center gap-3 rounded-sm border bg-background px-3 py-2 font-mono text-xs text-muted-foreground">
-                            <span>{item.name}</span>
-                            <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${level.className}`} />
-                          </li>
+                          <div
+                            key={confidence}
+                            className="grid gap-2 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-3"
+                          >
+                            <dt className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                              <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${level.className}`} />
+                              {level.label}
+                            </dt>
+                            <dd>
+                              <ul className="flex flex-wrap gap-2" aria-label={`${category.name} ${group.name} ${level.label} technologies`}>
+                                {ratedItems.map((item) => (
+                                  <li
+                                    key={item.name}
+                                    className="rounded-sm border bg-background px-3 py-2 font-mono text-xs text-muted-foreground"
+                                  >
+                                    {item.name}
+                                  </li>
+                                ))}
+                              </ul>
+                            </dd>
+                          </div>
                         )
                       })}
-                    </ul>
+                    </dl>
                   </section>
                 ))}
               </div>
