@@ -41,18 +41,32 @@ export function ToolsSection() {
                     <h4 className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                       {group.name}
                     </h4>
-                    <ul className="mt-2 flex flex-wrap gap-2">
-                      {group.items.map((item) => {
-                        const level = confidenceLevels[item.confidence as keyof typeof confidenceLevels]
+                    <div className="mt-3 flex flex-col gap-2.5">
+                      {Object.entries(confidenceLevels).map(([confidence, level]) => {
+                        const ratedItems = group.items.filter((item) => item.confidence === confidence)
+
+                        if (ratedItems.length === 0) return null
 
                         return (
-                          <li key={item.name} aria-label={`${item.name}, ${level.label} confidence`} className="flex items-center gap-3 rounded-sm border bg-background px-3 py-2 font-mono text-xs text-muted-foreground">
-                            <span>{item.name}</span>
-                            <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${level.className}`} />
-                          </li>
+                          <ul
+                            key={confidence}
+                            className="flex flex-wrap gap-2"
+                            aria-label={`${category.name} ${group.name} ${level.label} technologies`}
+                          >
+                            {ratedItems.map((item) => (
+                              <li
+                                key={item.name}
+                                aria-label={`${item.name}, ${level.label} confidence`}
+                                className="flex items-center gap-3 rounded-sm border bg-background px-3 py-2 font-mono text-xs text-muted-foreground"
+                              >
+                                <span>{item.name}</span>
+                                <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${level.className}`} />
+                              </li>
+                            ))}
+                          </ul>
                         )
                       })}
-                    </ul>
+                    </div>
                   </section>
                 ))}
               </div>
