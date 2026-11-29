@@ -1,4 +1,4 @@
-import { Mail } from 'lucide-react'
+import { FileText, Mail } from 'lucide-react'
 import { finishSectionContent } from '@/content/finish'
 import { siteProfile } from '@/content/profile'
 import { LinkButton } from '@/components/link-button'
@@ -29,6 +29,16 @@ export function FinishSection() {
               {social.label}
             </LinkButton>
           ))}
+          <LinkButton
+            href="/Chirag-Bhatti-CV.pdf"
+            variant="outline"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View CV PDF (opens in a new tab)"
+          >
+            <FileText aria-hidden="true" />
+            CV
+          </LinkButton>
         </div>
       </div>
       <footer className="border-t">
