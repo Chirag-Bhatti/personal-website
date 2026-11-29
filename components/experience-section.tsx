@@ -71,7 +71,7 @@ function ExperienceCompanyCard({ company, index }: { company: ExperienceCompany;
         <summary className="flex cursor-pointer list-none items-center gap-2 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
           <span
             aria-hidden="true"
-            className="size-2 -translate-y-px rotate-45 border-b border-r border-current transition-transform group-open:rotate-[225deg]"
+            className="size-2 -translate-y-0.5 rotate-45 border-b border-r border-current transition-transform group-open:rotate-[225deg]"
           />
           <span className="font-mono text-[10px] uppercase tracking-widest">Overview</span>
         </summary>
