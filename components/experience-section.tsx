@@ -67,8 +67,18 @@ function ExperienceCompanyCard({ company, index }: { company: ExperienceCompany;
           </li>
         ))}
       </ol>
-      <div className="mt-4 border-t pt-4">
-        <h4 className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Overview</h4>
+      <details className="group mt-4 border-t pt-4">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Overview</span>
+          <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            <span className="group-open:hidden">Read overview</span>
+            <span className="hidden group-open:inline">Hide overview</span>
+            <span
+              aria-hidden="true"
+              className="size-2 rotate-45 border-b border-r border-current transition-transform group-open:rotate-[225deg]"
+            />
+          </span>
+        </summary>
         <ul className="mt-3 flex flex-col gap-2.5">
           {company.highlights.map((highlight) => (
             <li key={highlight} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
@@ -80,7 +90,7 @@ function ExperienceCompanyCard({ company, index }: { company: ExperienceCompany;
             </li>
           ))}
         </ul>
-      </div>
+      </details>
     </article>
   )
 }
