@@ -73,7 +73,7 @@ function ExperienceCompanyCard({ company, index }: { company: ExperienceCompany;
             aria-hidden="true"
             className="size-2 -translate-y-0.5 rotate-45 border-b border-r border-current transition-transform group-open:rotate-[225deg]"
           />
-          <span className="font-mono text-[10px] uppercase tracking-widest">Overview</span>
+          <span className="translate-y-px font-mono text-[10px] uppercase tracking-widest">Overview</span>
         </summary>
         <ul className="mt-3 flex flex-col gap-2.5">
           {company.highlights.map((highlight) => (
